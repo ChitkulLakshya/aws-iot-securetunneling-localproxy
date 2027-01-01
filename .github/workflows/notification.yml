@@ -19,6 +19,7 @@ jobs:
       - name: Send notifications on Slack
         uses: slackapi/slack-github-action@v4
         with:
+          webhook-type: webhook-trigger
           payload: |
             {
               "action": "${{env.ACTION_NAME}}",
