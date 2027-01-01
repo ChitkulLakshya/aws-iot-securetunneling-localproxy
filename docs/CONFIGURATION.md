@@ -120,10 +120,11 @@ values greater than 6 will be treated the same trace level output.
 values are: src, source, dst, destination.
 
 **-y/--destination-client-type [argvalue]** Specifies the backward compatibility
-mode the local proxy will run when opening a source connection to an older
-destination client. Currently supported values are: V1, V2. The localproxy will
-assume the destination to be V3 if no/invalid value is passed. See
-[COMPATIBILITY.md](COMPATIBILITY.md).
+mode the local proxy will run. Use it in source mode with an older destination
+client, or in destination mode with a V1 source client such as the browser-based
+client in the AWS Console. Currently supported values are: V1, V2. The
+localproxy will assume the client at the other end to be V3 if no/invalid value
+is passed. See [COMPATIBILITY.md](COMPATIBILITY.md).
 
 **--config-dir [argvalue]** Specifies the configuration directory where service
 identifier mappings are configured. If this parameter is not specified, local

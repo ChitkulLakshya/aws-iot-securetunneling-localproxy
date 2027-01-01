@@ -58,10 +58,11 @@ Example 3:
 In this example, no service ID is used. Backward compatibility is supported.
 
 V3 local proxy is able to communicate with V1 and V2 local proxy if only one
-connection/stream needs to be established over the tunnel. When connecting to
-older versions, you will need to pass the `destination-client-type` CLI arg if
-and only if starting the localproxy in source mode. The same rules listed above
-still apply when connecting over V1.
+connection/stream needs to be established over the tunnel. In source mode, you
+will need to pass the `destination-client-type` CLI arg when connecting to a V1
+or V2 destination. In destination mode, you will need to pass it when the source
+is a V1 client; a V2 source is detected automatically. The same rules listed
+above still apply when connecting over V1.
 
 Example when targeting a V1 destination, like Device Client of the Greengrass
 Secure Tunneling Component:
@@ -71,6 +72,11 @@ Secure Tunneling Component:
 Example when targeting a V2 destination:
 
     ./localproxy -s 3333 --destination-client-type V2 -v 6 -r us-east-1
+
+Example when the source is a V1 client, like the browser-based client in the AWS
+Console:
+
+    ./localproxy -d localhost:22 --destination-client-type V1 -v 6 -r us-east-1
 
 ---
 
